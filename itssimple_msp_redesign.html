@@ -1,0 +1,418 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#0b1120;
+  --ink2:#162035;
+  --steel:#1e3a5f;
+  --sky:#0ea5e9;
+  --sky-dim:#0284c7;
+  --cyan:#06b6d4;
+  --slate:#64748b;
+  --light:#f0f4f8;
+  --lighter:#f8fafc;
+  --white:#ffffff;
+  --border:rgba(30,58,95,0.12);
+  --border2:rgba(14,165,233,0.3);
+}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);background:var(--white)}
+
+nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;height:62px;
+  background:var(--ink);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{
+  width:34px;height:34px;border-radius:8px;
+  background:var(--sky);
+  display:grid;place-items:center;
+}
+.logo-icon svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
+.logo-name{font-size:14px;font-weight:700;color:#fff;letter-spacing:.3px}
+.logo-name span{color:var(--sky)}
+.nav-items{display:flex;gap:28px;list-style:none}
+.nav-items a{font-size:13px;font-weight:400;color:rgba(255,255,255,.55);text-decoration:none;transition:color .15s}
+.nav-items a:hover{color:#fff}
+.nav-pill{
+  background:var(--sky);color:#fff;
+  font-size:13px;font-weight:600;
+  padding:8px 18px;border-radius:6px;border:none;cursor:pointer;
+}
+
+/* HERO */
+.hero{
+  background:var(--ink);
+  padding:72px 40px 80px;
+  display:grid;grid-template-columns:1fr 420px;gap:56px;align-items:start;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(14,165,233,0.12);
+  border:1px solid rgba(14,165,233,0.25);
+  color:var(--sky);font-size:11px;font-weight:600;
+  letter-spacing:1.4px;text-transform:uppercase;
+  padding:5px 12px;border-radius:20px;margin-bottom:22px;
+}
+.hero-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--sky)}
+.hero h1{
+  font-size:46px;font-weight:800;line-height:1.08;
+  color:#fff;margin-bottom:18px;
+}
+.hero h1 em{font-style:normal;color:var(--sky)}
+.hero-sub{
+  font-size:16px;color:rgba(255,255,255,.5);line-height:1.75;
+  max-width:480px;margin-bottom:36px;
+}
+.hero-actions{display:flex;gap:12px;align-items:center}
+.btn-sky{
+  background:var(--sky);color:#fff;border:none;
+  padding:13px 26px;border-radius:7px;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;
+}
+.btn-ghost{
+  background:rgba(255,255,255,0.06);color:rgba(255,255,255,.7);
+  border:1px solid rgba(255,255,255,0.12);
+  padding:13px 22px;border-radius:7px;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:400;cursor:pointer;
+}
+.hero-trust{display:flex;gap:24px;margin-top:36px;padding-top:32px;border-top:1px solid rgba(255,255,255,0.07)}
+.trust-stat{}
+.trust-num{font-size:26px;font-weight:800;color:#fff}
+.trust-label{font-size:12px;color:rgba(255,255,255,.4);margin-top:2px}
+
+/* HERO PANEL */
+.hero-panel{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:14px;overflow:hidden;
+}
+.panel-topbar{
+  background:rgba(255,255,255,0.04);
+  padding:12px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.panel-dots{display:flex;gap:6px}
+.pd{width:8px;height:8px;border-radius:50%}
+.panel-title{font-size:11px;color:rgba(255,255,255,.3);font-weight:500}
+.panel-body{padding:20px 18px}
+.status-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px;background:rgba(255,255,255,0.04);
+  border-radius:8px;margin-bottom:8px;
+  border:1px solid rgba(255,255,255,0.06);
+}
+.status-left{display:flex;align-items:center;gap:10px}
+.status-dot{width:7px;height:7px;border-radius:50%}
+.status-name{font-size:13px;color:rgba(255,255,255,.75);font-weight:500}
+.status-badge{font-size:10px;font-weight:600;padding:3px 8px;border-radius:4px}
+.ok{background:rgba(16,185,129,0.15);color:#34d399}
+.warn{background:rgba(245,158,11,0.15);color:#fbbf24}
+.ticket-row{
+  background:rgba(14,165,233,0.07);
+  border:1px solid rgba(14,165,233,0.15);
+  border-radius:8px;padding:12px 14px;margin-top:14px;
+}
+.ticket-meta{font-size:11px;color:rgba(255,255,255,.35);margin-bottom:4px}
+.ticket-title{font-size:13px;color:rgba(255,255,255,.8);font-weight:500}
+.ticket-footer{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.ticket-time{font-size:11px;color:rgba(255,255,255,.3)}
+.ticket-pill{font-size:10px;font-weight:600;padding:3px 8px;border-radius:4px;background:rgba(14,165,233,0.2);color:var(--sky)}
+.metric-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.metric-box{
+  background:rgba(255,255,255,0.04);border-radius:8px;padding:12px 14px;
+  border:1px solid rgba(255,255,255,0.06);
+}
+.metric-label{font-size:11px;color:rgba(255,255,255,.35);margin-bottom:5px}
+.metric-val{font-size:20px;font-weight:800;color:#fff}
+.metric-val span{font-size:12px;font-weight:400;color:var(--sky);margin-left:4px}
+.mini-bar{height:4px;background:rgba(255,255,255,0.08);border-radius:2px;margin-top:8px;overflow:hidden}
+.mini-fill{height:100%;border-radius:2px;background:var(--sky)}
+
+/* MSP TIERS */
+.tiers-section{background:var(--lighter);padding:72px 40px}
+.section-eyebrow{font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--sky-dim);margin-bottom:10px}
+.section-h2{font-size:34px;font-weight:800;color:var(--ink);line-height:1.15;margin-bottom:12px}
+.section-p{font-size:15px;color:var(--slate);line-height:1.7;max-width:540px}
+.tiers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.tier-card{
+  background:var(--white);border-radius:14px;
+  border:1px solid var(--border);
+  padding:28px 22px;position:relative;overflow:hidden;
+}
+.tier-card.featured{
+  border-color:var(--sky);
+  background:var(--ink);
+}
+.tier-badge{
+  font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  background:var(--sky);color:#fff;
+  padding:4px 10px;border-radius:4px;
+  display:inline-block;margin-bottom:16px;
+}
+.tier-name{font-size:18px;font-weight:800;color:var(--ink);margin-bottom:6px}
+.tier-name.light{color:#fff}
+.tier-desc{font-size:13px;color:var(--slate);line-height:1.6;margin-bottom:20px}
+.tier-desc.light{color:rgba(255,255,255,.5)}
+.tier-features{list-style:none;margin-bottom:24px}
+.tier-features li{
+  font-size:13px;color:var(--slate);
+  padding:7px 0;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:8px;
+}
+.tier-features li.light{color:rgba(255,255,255,.65);border-color:rgba(255,255,255,.08)}
+.check{
+  width:16px;height:16px;border-radius:50%;
+  background:#e0f2fe;
+  display:grid;place-items:center;flex-shrink:0;
+}
+.check svg{width:9px;height:9px;stroke:#0284c7;stroke-width:2.5;fill:none}
+.check.feat{background:rgba(14,165,233,0.2)}
+.check.feat svg{stroke:var(--sky)}
+.tier-btn{
+  width:100%;padding:11px;border-radius:7px;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;
+  cursor:pointer;
+  background:var(--light);color:var(--ink);border:1px solid var(--border);
+}
+.tier-btn.featured-btn{background:var(--sky);color:#fff;border:none}
+
+/* PROCESS */
+.process-section{padding:72px 40px;background:var(--white)}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;position:relative}
+.process-steps::before{
+  content:'';position:absolute;top:28px;left:12%;right:12%;
+  height:1px;background:var(--border2);
+}
+.step{text-align:center;padding:0 12px}
+.step-num{
+  width:56px;height:56px;border-radius:50%;
+  background:var(--white);border:1px solid var(--border2);
+  display:grid;place-items:center;margin:0 auto 16px;position:relative;z-index:1;
+  font-size:15px;font-weight:800;color:var(--sky);
+}
+.step-title{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.step-desc{font-size:12px;color:var(--slate);line-height:1.6}
+
+/* CTA */
+.cta-section{
+  background:var(--ink2);
+  padding:64px 40px;
+  display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;
+}
+.cta-h2{font-size:28px;font-weight:800;color:#fff;line-height:1.25;margin-bottom:10px}
+.cta-p{font-size:14px;color:rgba(255,255,255,.45);line-height:1.7;max-width:480px}
+.cta-actions{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.btn-lg{
+  background:var(--sky);color:#fff;border:none;
+  padding:15px 32px;border-radius:8px;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;cursor:pointer;
+  white-space:nowrap;
+}
+.cta-note{font-size:12px;color:rgba(255,255,255,.3);text-align:right}
+
+footer{
+  background:var(--ink);padding:28px 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+.footer-copy{font-size:12px;color:rgba(255,255,255,.25)}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:12px;color:rgba(255,255,255,.3);text-decoration:none}
+.footer-links a:hover{color:rgba(255,255,255,.6)}
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">IT Simple Solutions MSP website redesign mockup</h2>
+
+<nav>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 20 20"><rect x="2" y="2" width="7" height="7" rx="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5"/><circle cx="14.5" cy="14.5" r="3.5"/></svg>
+    </div>
+    <div class="logo-name">IT <span>Simple</span> Solutions</div>
+  </div>
+  <ul class="nav-items">
+    <li><a href="#">Managed Services</a></li>
+    <li><a href="#">Network</a></li>
+    <li><a href="#">Cloud</a></li>
+    <li><a href="#">Support</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <button class="nav-pill">Get a Quote</button>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>Managed Service Provider — Philippines</div>
+    <h1>Your IT department,<br><em>fully managed.</em><br>Zero headaches.</h1>
+    <p class="hero-sub">From 24/7 network monitoring to cloud migration, IT Simple handles your entire infrastructure so you can focus on growing your business.</p>
+    <div class="hero-actions">
+      <button class="btn-sky">Request Free Assessment</button>
+      <button class="btn-ghost">View MSP Plans</button>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-stat">
+        <div class="trust-num">99.9%</div>
+        <div class="trust-label">Network uptime SLA</div>
+      </div>
+      <div class="trust-stat">
+        <div class="trust-num">&lt;2h</div>
+        <div class="trust-label">Avg. response time</div>
+      </div>
+      <div class="trust-stat">
+        <div class="trust-num">200+</div>
+        <div class="trust-label">Clients managed</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-panel">
+    <div class="panel-topbar">
+      <div class="panel-dots">
+        <div class="pd" style="background:#ff5f57"></div>
+        <div class="pd" style="background:#febc2e"></div>
+        <div class="pd" style="background:#28c840"></div>
+      </div>
+      <div class="panel-title">IT Simple — MSP Dashboard</div>
+      <div></div>
+    </div>
+    <div class="panel-body">
+      <div class="status-row">
+        <div class="status-left">
+          <div class="status-dot" style="background:#34d399"></div>
+          <div class="status-name">Core Network</div>
+        </div>
+        <div class="status-badge ok">Operational</div>
+      </div>
+      <div class="status-row">
+        <div class="status-left">
+          <div class="status-dot" style="background:#34d399"></div>
+          <div class="status-name">Cloud Services</div>
+        </div>
+        <div class="status-badge ok">All Systems Go</div>
+      </div>
+      <div class="status-row">
+        <div class="status-left">
+          <div class="status-dot" style="background:#fbbf24"></div>
+          <div class="status-name">Backup Jobs</div>
+        </div>
+        <div class="status-badge warn">1 Warning</div>
+      </div>
+      <div class="ticket-row">
+        <div class="ticket-meta">Latest Ticket #2841</div>
+        <div class="ticket-title">VPN config update — Branch Office Cebu</div>
+        <div class="ticket-footer">
+          <div class="ticket-time">Opened 14 min ago</div>
+          <div class="ticket-pill">In Progress</div>
+        </div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-box">
+          <div class="metric-label">Uptime this month</div>
+          <div class="metric-val">99.97<span>%</span></div>
+          <div class="mini-bar"><div class="mini-fill" style="width:99%"></div></div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Open tickets</div>
+          <div class="metric-val">3<span>active</span></div>
+          <div class="mini-bar"><div class="mini-fill" style="width:18%;background:#fbbf24"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tiers-section">
+  <div class="section-eyebrow">MSP Service Plans</div>
+  <div class="section-h2">Pick the coverage<br>that fits your business</div>
+  <div class="section-p">Predictable monthly pricing. No surprise costs. Each plan includes proactive monitoring, helpdesk access, and dedicated account management.</div>
+  <div class="tiers-grid">
+    <div class="tier-card">
+      <div class="tier-name">Essentials</div>
+      <div class="tier-desc">Perfect for small businesses needing core infrastructure coverage.</div>
+      <ul class="tier-features">
+        <li><span class="check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>24/7 network monitoring</li>
+        <li><span class="check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>Helpdesk support (business hours)</li>
+        <li><span class="check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>Monthly health reports</li>
+        <li><span class="check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>Patch management</li>
+      </ul>
+      <button class="tier-btn">Get started</button>
+    </div>
+    <div class="tier-card featured">
+      <div class="tier-badge">Most Popular</div>
+      <div class="tier-name light">Business Pro</div>
+      <div class="tier-desc light">Full managed services for growing companies with critical uptime needs.</div>
+      <ul class="tier-features">
+        <li class="light"><span class="check feat"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>Everything in Essentials</li>
+        <li class="light"><span class="check feat"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>24/7 helpdesk + on-site response</li>
+        <li class="light"><span class="check feat"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>Cloud & VPN management</li>
+        <li class="light"><span class="check feat"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>Security monitoring & firewall</li>
+        <li class="light"><span class="check feat"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>Dedicated account manager</li>
+      </ul>
+      <button class="tier-btn featured-btn">Get started</button>
+    </div>
+    <div class="tier-card">
+      <div class="tier-name">Enterprise</div>
+      <div class="tier-desc">Custom-built managed infrastructure for large organizations and multi-site operations.</div>
+      <ul class="tier-features">
+        <li><span class="check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>Everything in Business Pro</li>
+        <li><span class="check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>Multi-site network management</li>
+        <li><span class="check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>Unified communications setup</li>
+        <li><span class="check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>Custom SLA agreements</li>
+      </ul>
+      <button class="tier-btn">Contact sales</button>
+    </div>
+  </div>
+</section>
+
+<section class="process-section">
+  <div class="section-eyebrow">How It Works</div>
+  <div class="section-h2">Up and running in 4 steps</div>
+  <div class="section-p">We make onboarding painless. From the first call to full monitoring, most clients are live within 2 weeks.</div>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Free Assessment</div>
+      <div class="step-desc">We audit your current IT setup and identify gaps, risks, and quick wins.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Custom Proposal</div>
+      <div class="step-desc">We design a service plan matched to your business size, industry, and budget.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Onboarding</div>
+      <div class="step-desc">Our team sets up monitoring, helpdesk tools, and documentation. Zero disruption.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">Ongoing Management</div>
+      <div class="step-desc">24/7 proactive support, monthly reports, and continuous infrastructure improvements.</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div>
+    <div class="cta-h2">Ready to stop firefighting<br>and start scaling?</div>
+    <div class="cta-p">Let us run your IT while you run your business. Free infrastructure assessment — no commitment required.</div>
+  </div>
+  <div class="cta-actions">
+    <button class="btn-lg">Book Free Assessment</button>
+    <div class="cta-note">No credit card required &bull; Response within 24h</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-copy">© 2024 IT Simple Solutions Inc. &bull; Cebu, Philippines</div>
+  <div class="footer-links">
+    <a href="#">Services</a>
+    <a href="#">Plans</a>
+    <a href="#">Contact</a>
+    <a href="#">Privacy Policy</a>
+  </div>
+</footer>

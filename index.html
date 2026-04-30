@@ -1,0 +1,341 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --rj-blue:#0057b8;--rj-blue2:#1a6fd4;--rj-blue-light:#e8f0fb;
+  --rj-dark:#0a1929;--rj-dark2:#0d2340;
+  --rj-gray:#f5f7fa;--rj-gray2:#eef1f6;
+  --rj-border:#dde3ed;--rj-text:#1a2332;--rj-muted:#5a6a82;
+  --ff:'Inter',sans-serif;
+}
+body{font-family:var(--ff);color:var(--rj-text);background:#fff;overflow-x:hidden}
+
+/* NAV */
+nav{
+  background:#fff;border-bottom:1px solid var(--rj-border);
+  padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:60px;
+  position:sticky;top:0;z-index:100;
+}
+.nav-logo{display:flex;align-items:center;gap:10px;opacity:0;transform:translateX(-20px)}
+.nav-logo-mark{width:36px;height:36px;border-radius:6px;background:var(--rj-blue);display:flex;align-items:center;justify-content:center}
+.nav-logo-mark svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.nav-logo-text{font-size:15px;font-weight:700;color:var(--rj-dark)}
+.nav-logo-text span{color:var(--rj-blue)}
+.nav-menu{display:flex;gap:30px;list-style:none}
+.nav-menu li{opacity:0;transform:translateY(-10px)}
+.nav-menu a{font-size:13px;font-weight:500;color:var(--rj-muted);text-decoration:none;transition:color .15s}
+.nav-menu a:hover{color:var(--rj-blue)}
+.nav-right{display:flex;gap:10px;opacity:0;transform:translateX(20px)}
+.nav-btn-ghost{font-family:var(--ff);font-size:13px;font-weight:500;background:transparent;color:var(--rj-blue);border:1px solid var(--rj-blue);padding:7px 16px;border-radius:4px;cursor:pointer}
+.nav-btn-solid{font-family:var(--ff);font-size:13px;font-weight:600;background:var(--rj-blue);color:#fff;border:none;padding:7px 16px;border-radius:4px;cursor:pointer}
+
+/* HERO */
+.hero{background:var(--rj-dark2);display:grid;grid-template-columns:1fr 1fr;min-height:400px;position:relative;overflow:hidden}
+.hero-left{padding:56px 40px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:3px;padding:4px 12px;margin-bottom:20px;width:fit-content;opacity:0;transform:translateY(16px)}
+.hero-tag-dot{width:6px;height:6px;border-radius:50%;background:#4fc3f7}
+.hero-tag-text{font-size:11px;font-weight:600;color:#90caf9;letter-spacing:.8px;text-transform:uppercase}
+.hero h1{font-size:38px;font-weight:700;line-height:1.15;color:#fff;margin-bottom:14px;letter-spacing:-.5px;opacity:0;transform:translateY(24px)}
+.hero h1 span{color:#4fc3f7}
+.hero-sub{font-size:14px;color:rgba(255,255,255,.55);line-height:1.8;max-width:380px;margin-bottom:28px;opacity:0;transform:translateY(20px)}
+.hero-btns{display:flex;gap:10px;opacity:0;transform:translateY(20px)}
+.btn-hero-primary{font-family:var(--ff);font-size:13px;font-weight:600;background:var(--rj-blue2);color:#fff;border:none;padding:11px 22px;border-radius:4px;cursor:pointer}
+.btn-hero-ghost{font-family:var(--ff);font-size:13px;font-weight:500;background:rgba(255,255,255,0.08);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.2);padding:11px 18px;border-radius:4px;cursor:pointer}
+.hero-accent-line{position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--rj-blue2);transform:scaleX(0);transform-origin:left}
+
+/* HERO PANEL */
+.hero-right{background:rgba(255,255,255,0.04);border-left:1px solid rgba(255,255,255,0.08);padding:28px;display:flex;flex-direction:column;gap:9px;position:relative;z-index:2}
+.hero-panel-label{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:2px}
+.prod-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:13px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:background .15s;opacity:0;transform:translateX(30px)}
+.prod-card:hover{background:rgba(255,255,255,0.1)}
+.prod-icon{width:36px;height:36px;border-radius:6px;display:grid;place-items:center;flex-shrink:0}
+.prod-icon svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.prod-name{font-size:13px;font-weight:600;color:#fff;margin-bottom:1px}
+.prod-sub{font-size:11px;color:rgba(255,255,255,.4)}
+.prod-arrow{margin-left:auto;color:rgba(255,255,255,.3);font-size:14px}
+
+/* SOLUTION STRIP */
+.solution-strip{background:var(--rj-gray);border-bottom:1px solid var(--rj-border);padding:0 40px;display:flex}
+.sol-item{flex:1;padding:18px 14px;display:flex;align-items:center;gap:10px;border-right:1px solid var(--rj-border);cursor:pointer;transition:background .15s;opacity:0;transform:translateY(16px)}
+.sol-item:last-child{border-right:none}
+.sol-item:hover{background:var(--rj-blue-light)}
+.sol-item:hover .sol-name{color:var(--rj-blue)}
+.sol-icon{width:30px;height:30px;border-radius:6px;background:var(--rj-blue-light);display:grid;place-items:center;flex-shrink:0}
+.sol-icon svg{width:15px;height:15px;fill:none;stroke:var(--rj-blue);stroke-width:2;stroke-linecap:round}
+.sol-name{font-size:12px;font-weight:600;color:var(--rj-text);line-height:1.3}
+.sol-count{font-size:11px;color:var(--rj-muted);margin-top:1px}
+
+/* SERVICES */
+.services-section{padding:56px 40px;background:#fff}
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:32px}
+.section-eyebrow{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--rj-blue);margin-bottom:7px;opacity:0;transform:translateY(10px)}
+.section-h2{font-size:26px;font-weight:700;color:var(--rj-dark);letter-spacing:-.4px;opacity:0;transform:translateY(14px)}
+.section-link{font-size:13px;font-weight:500;color:var(--rj-blue);text-decoration:none;opacity:0}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.svc-card{background:#fff;border:1px solid var(--rj-border);border-radius:8px;padding:22px 18px;border-top:3px solid transparent;transition:border-top-color .2s,background .15s;cursor:pointer;opacity:0;transform:translateY(28px)}
+.svc-card:hover{border-top-color:var(--rj-blue);background:var(--rj-blue-light)}
+.svc-icon{width:40px;height:40px;border-radius:8px;background:var(--rj-blue-light);display:grid;place-items:center;margin-bottom:12px}
+.svc-icon svg{width:20px;height:20px;fill:none;stroke:var(--rj-blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.svc-title{font-size:14px;font-weight:700;color:var(--rj-dark);margin-bottom:7px}
+.svc-desc{font-size:12px;color:var(--rj-muted);line-height:1.7}
+
+/* NUMBERS BAND */
+.numbers-band{background:var(--rj-dark2);padding:36px 40px;display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid var(--rj-blue)}
+.nb-item{text-align:center;border-right:1px solid rgba(255,255,255,0.08);padding:6px 12px;opacity:0;transform:translateY(20px)}
+.nb-item:last-child{border-right:none}
+.nb-val{font-size:30px;font-weight:700;color:#fff;letter-spacing:-.8px}
+.nb-val em{font-style:normal;font-size:16px;color:#4fc3f7;font-weight:600}
+.nb-label{font-size:11px;color:rgba(255,255,255,.4);margin-top:4px}
+
+/* PLANS */
+.plans-section{padding:56px 40px;background:var(--rj-gray)}
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
+.plan{background:#fff;border:1px solid var(--rj-border);border-radius:8px;padding:26px 20px;opacity:0;transform:translateY(32px)}
+.plan.featured{border-color:var(--rj-blue);border-top:4px solid var(--rj-blue)}
+.plan-badge{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:var(--rj-blue);color:#fff;padding:3px 10px;border-radius:3px;display:inline-block;margin-bottom:12px}
+.plan-name{font-size:17px;font-weight:700;color:var(--rj-dark);margin-bottom:5px;letter-spacing:-.2px}
+.plan-desc{font-size:12px;color:var(--rj-muted);line-height:1.65;margin-bottom:18px}
+.plan-feats{list-style:none;margin-bottom:22px}
+.plan-feats li{font-size:12px;color:var(--rj-text);padding:6px 0;border-bottom:1px solid var(--rj-gray2);display:flex;align-items:center;gap:8px}
+.fc{width:15px;height:15px;border-radius:50%;background:var(--rj-blue-light);display:grid;place-items:center;flex-shrink:0}
+.fc svg{width:8px;height:8px;stroke:var(--rj-blue);stroke-width:2.5;fill:none}
+.fc.off{background:var(--rj-gray2)}
+.fc.off svg{stroke:#bdc5d1}
+.plan-cta{width:100%;padding:10px;border-radius:4px;font-family:var(--ff);font-size:13px;font-weight:600;cursor:pointer;background:var(--rj-gray2);color:var(--rj-text);border:1px solid var(--rj-border)}
+.plan-cta.primary{background:var(--rj-blue);color:#fff;border:none}
+
+/* CTA */
+.cta-section{background:var(--rj-blue);padding:48px 40px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.cta-text h2{font-size:22px;font-weight:700;color:#fff;letter-spacing:-.3px;margin-bottom:7px;opacity:0;transform:translateX(-24px)}
+.cta-text p{font-size:13px;color:rgba(255,255,255,.7);line-height:1.7;max-width:420px;opacity:0;transform:translateX(-24px)}
+.cta-actions{display:flex;gap:10px;flex-shrink:0;opacity:0;transform:translateX(24px)}
+.btn-cta-white{font-family:var(--ff);font-size:13px;font-weight:700;background:#fff;color:var(--rj-blue);border:none;padding:12px 22px;border-radius:4px;cursor:pointer;white-space:nowrap}
+.btn-cta-ghost{font-family:var(--ff);font-size:13px;font-weight:500;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);padding:12px 18px;border-radius:4px;cursor:pointer;white-space:nowrap}
+
+footer{background:var(--rj-dark);padding:24px 40px;display:flex;align-items:center;justify-content:space-between}
+.foot-copy{font-size:12px;color:rgba(255,255,255,.3)}
+.foot-links{display:flex;gap:22px}
+.foot-links a{font-size:12px;color:rgba(255,255,255,.3);text-decoration:none;transition:color .15s}
+.foot-links a:hover{color:rgba(255,255,255,.7)}
+
+/* dot pulse anim */
+@keyframes dotpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.hero-tag-dot{animation:dotpulse 2s ease-in-out infinite}
+
+/* hover lift on buttons */
+.btn-hero-primary,.btn-hero-ghost,.nav-btn-solid,.nav-btn-ghost,.btn-cta-white,.btn-cta-ghost{transition:transform .15s,opacity .15s}
+.btn-hero-primary:hover,.btn-hero-ghost:hover,.nav-btn-solid:hover,.nav-btn-ghost:hover,.btn-cta-white:hover,.btn-cta-ghost:hover{transform:translateY(-1px)}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">IT Simple Solutions animated website — Ruijie-style with Anime.js</h2>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><circle cx="17" cy="17" r="4"/></svg>
+    </div>
+    <div class="nav-logo-text">IT <span>Simple</span> Solutions</div>
+  </div>
+  <ul class="nav-menu">
+    <li><a href="#">Products</a></li>
+    <li><a href="#">Solutions</a></li>
+    <li><a href="#">Services</a></li>
+    <li><a href="#">Partners</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-btn-ghost">Log in</button>
+    <button class="nav-btn-solid">Get a Quote</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">
+      <span class="hero-tag-dot"></span>
+      <span class="hero-tag-text">Managed Service Provider · Philippines</span>
+    </div>
+    <h1>Intelligent IT<br>Infrastructure<br>for <span>Every Business</span></h1>
+    <p class="hero-sub">From network design to full managed services — IT Simple delivers secure, scalable, cloud-ready solutions for Philippine enterprises.</p>
+    <div class="hero-btns">
+      <button class="btn-hero-primary">Free Infrastructure Audit</button>
+      <button class="btn-hero-ghost">View MSP Plans</button>
+    </div>
+    <div class="hero-accent-line" id="accent-line"></div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-panel-label">Our core solutions</div>
+    <div class="prod-card">
+      <div class="prod-icon" style="background:#0057b8"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="1.5"/><line x1="6" y1="11" x2="18" y2="11"/><line x1="6" y1="14" x2="13" y2="14"/></svg></div>
+      <div><div class="prod-name">Network & Infrastructure</div><div class="prod-sub">LAN · WAN · Wireless · Cabling</div></div>
+      <div class="prod-arrow">›</div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-icon" style="background:#0277bd"><svg viewBox="0 0 24 24"><path d="M6 18a5 5 0 1 1 10-1h1.5a3 3 0 0 1 0 6H6a4 4 0 0 1 0-8"/></svg></div>
+      <div><div class="prod-name">Cloud & VPN Services</div><div class="prod-sub">Migration · Hosting · VPN</div></div>
+      <div class="prod-arrow">›</div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-icon" style="background:#00695c"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="3" x2="12" y2="9"/><line x1="12" y1="15" x2="12" y2="21"/><line x1="3" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="21" y2="12"/></svg></div>
+      <div><div class="prod-name">Managed Services (MSP)</div><div class="prod-sub">24/7 Monitor · Helpdesk · SLA</div></div>
+      <div class="prod-arrow">›</div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-icon" style="background:#4527a0"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg></div>
+      <div><div class="prod-name">Unified Communications</div><div class="prod-sub">VoIP · Video · Messaging</div></div>
+      <div class="prod-arrow">›</div>
+    </div>
+  </div>
+</section>
+
+<div class="solution-strip">
+  <div class="sol-item"><div class="sol-icon"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="#0057b8" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="16" height="12" rx="1.5"/><line x1="5" y1="8" x2="15" y2="8"/></svg></div><div><div class="sol-name">Enterprise Networking</div><div class="sol-count">Switches · Routers · AP</div></div></div>
+  <div class="sol-item"><div class="sol-icon"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="#0057b8" stroke-width="2" stroke-linecap="round"><path d="M4 14a5 5 0 0 1 9.9-1H15a3 3 0 0 1 0 5H4a3 3 0 0 1 0-6"/></svg></div><div><div class="sol-name">Cloud Solutions</div><div class="sol-count">Migration · Hosting · VPN</div></div></div>
+  <div class="sol-item"><div class="sol-icon"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="#0057b8" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M10 7v3l2 2"/></svg></div><div><div class="sol-name">Managed Services</div><div class="sol-count">24/7 · Proactive · SLA</div></div></div>
+  <div class="sol-item"><div class="sol-icon"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="#0057b8" stroke-width="2" stroke-linecap="round"><path d="M10 2a8 8 0 1 0 0 16A8 8 0 0 0 10 2zm0 0v8"/></svg></div><div><div class="sol-name">Security</div><div class="sol-count">Firewall · VPN · Endpoint</div></div></div>
+  <div class="sol-item"><div class="sol-icon"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="#0057b8" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="16" height="12" rx="1.5"/><line x1="6" y1="19" x2="14" y2="19"/><line x1="10" y1="15" x2="10" y2="19"/></svg></div><div><div class="sol-name">Unified Comms</div><div class="sol-count">VoIP · Video · Chat</div></div></div>
+</div>
+
+<section class="services-section" id="services">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow" id="svc-eyebrow">Core Services</div>
+      <div class="section-h2" id="svc-h2">End-to-end IT management,<br>built for your business</div>
+    </div>
+    <a href="#" class="section-link" id="svc-link">View all services ›</a>
+  </div>
+  <div class="svc-grid">
+    <div class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="1.5"/><line x1="6" y1="11" x2="18" y2="11"/><line x1="6" y1="14" x2="12" y2="14"/></svg></div><div class="svc-title">Network Infrastructure</div><div class="svc-desc">LAN/WAN design, wireless consulting, and structured cabling — planned and deployed end-to-end.</div></div>
+    <div class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M6 18a5 5 0 1 1 10-1h1.5a3 3 0 0 1 0 6H6a4 4 0 0 1 0-8"/></svg></div><div class="svc-title">Cloud & VPN</div><div class="svc-desc">Cloud migration, hosted infrastructure management, and VPN design for remote workforce connectivity.</div></div>
+    <div class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg></div><div class="svc-title">Managed Services</div><div class="svc-desc">24/7 proactive monitoring, helpdesk, patch management, and full IT outsourcing with SLA guarantees.</div></div>
+    <div class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg></div><div class="svc-title">Unified Communications</div><div class="svc-desc">VoIP, video conferencing, instant messaging — unified on-premise or fully cloud-hosted.</div></div>
+  </div>
+</section>
+
+<div class="numbers-band" id="numbers-band">
+  <div class="nb-item"><div class="nb-val" data-target="99.9" data-suffix="%">0%</div><div class="nb-label">Network uptime SLA</div></div>
+  <div class="nb-item"><div class="nb-val" data-target="2" data-prefix="&lt;" data-suffix="hr">&lt;0hr</div><div class="nb-label">Avg. response time</div></div>
+  <div class="nb-item"><div class="nb-val" data-target="200" data-suffix="+">0+</div><div class="nb-label">Businesses managed</div></div>
+  <div class="nb-item"><div class="nb-val" data-target="10" data-suffix="+">0+</div><div class="nb-label">Years of experience</div></div>
+</div>
+
+<section class="plans-section" id="plans">
+  <div class="section-eyebrow" id="plan-eyebrow">MSP Plans</div>
+  <div class="section-h2" id="plan-h2">Transparent pricing. Predictable IT costs.</div>
+  <div class="plans-grid">
+    <div class="plan"><div class="plan-name">Essentials</div><div class="plan-desc">Core monitoring and helpdesk coverage for small businesses.</div><ul class="plan-feats"><li><span class="fc"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>24/7 network monitoring</li><li><span class="fc"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>Business hours helpdesk</li><li><span class="fc"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>Patch management</li><li><span class="fc off"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>On-site response</li><li><span class="fc off"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>Cloud management</li></ul><button class="plan-cta">Get started</button></div>
+    <div class="plan featured"><div class="plan-badge">Most Popular</div><div class="plan-name">Business Pro</div><div class="plan-desc">Full managed IT for growing businesses with uptime-critical operations.</div><ul class="plan-feats"><li><span class="fc"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>Everything in Essentials</li><li><span class="fc"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>24/7 helpdesk + on-site</li><li><span class="fc"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>Cloud & VPN management</li><li><span class="fc"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>Firewall & security mgmt</li><li><span class="fc"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>Dedicated account manager</li></ul><button class="plan-cta primary">Get started</button></div>
+    <div class="plan"><div class="plan-name">Enterprise</div><div class="plan-desc">Custom multi-site managed infrastructure for large organizations.</div><ul class="plan-feats"><li><span class="fc"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>Everything in Business Pro</li><li><span class="fc"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>Multi-site management</li><li><span class="fc"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>Unified communications</li><li><span class="fc"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>Custom SLA agreements</li><li><span class="fc"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></span>Priority escalation line</li></ul><button class="plan-cta">Contact sales</button></div>
+  </div>
+</section>
+
+<section class="cta-section" id="cta">
+  <div class="cta-text">
+    <h2>Ready to simplify your IT infrastructure?</h2>
+    <p>Book a free infrastructure audit. No commitment required — we'll map your current setup and show exactly how IT Simple can help.</p>
+  </div>
+  <div class="cta-actions">
+    <button class="btn-cta-white">Book Free Assessment</button>
+    <button class="btn-cta-ghost">Contact Sales</button>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-copy">© 2026 IT Simple Solutions Inc. · Cebu, Philippines</div>
+  <div class="foot-links">
+    <a href="#">Products</a><a href="#">Solutions</a><a href="#">Services</a><a href="#">Partners</a><a href="#">Contact</a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/animejs/dist/bundles/anime.umd.min.js"></script>
+<script>
+const { animate, stagger, createTimeline } = anime;
+
+// ── NAV entrance ──────────────────────────────────────────
+const navTL = createTimeline({ defaults: { ease: 'outExpo', duration: 700 } });
+navTL
+  .add('.nav-logo',   { opacity: [0,1], translateX: [-20,0] }, 0)
+  .add('.nav-menu li',{ opacity: [0,1], translateY: [-10,0], delay: stagger(60) }, 100)
+  .add('.nav-right',  { opacity: [0,1], translateX: [20,0] }, 200);
+
+// ── HERO entrance ─────────────────────────────────────────
+const heroTL = createTimeline({ defaults: { ease: 'outExpo' } });
+heroTL
+  .add('.hero-tag',  { opacity:[0,1], translateY:[16,0], duration:600 }, 300)
+  .add('.hero h1',   { opacity:[0,1], translateY:[24,0], duration:700 }, 480)
+  .add('.hero-sub',  { opacity:[0,1], translateY:[20,0], duration:600 }, 620)
+  .add('.hero-btns', { opacity:[0,1], translateY:[20,0], duration:600 }, 740)
+  .add('#accent-line',{ scaleX:[0,1], duration:800, ease:'inOutQuart' }, 800)
+  .add('.prod-card',  { opacity:[0,1], translateX:[30,0], duration:600, delay: stagger(90) }, 500);
+
+// ── SOLUTION STRIP ────────────────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    observer.unobserve(el);
+
+    if (el.classList.contains('solution-strip')) {
+      animate('.sol-item', { opacity:[0,1], translateY:[16,0], duration:500, ease:'outExpo', delay: stagger(70) });
+    }
+    if (el.id === 'services') {
+      animate('#svc-eyebrow', { opacity:[0,1], translateY:[10,0], duration:500, ease:'outExpo' });
+      animate('#svc-h2',      { opacity:[0,1], translateY:[14,0], duration:600, ease:'outExpo', delay:80 });
+      animate('#svc-link',    { opacity:[0,1], duration:500, ease:'outExpo', delay:160 });
+      animate('.svc-card',    { opacity:[0,1], translateY:[28,0], duration:600, ease:'outExpo', delay: stagger(80) });
+    }
+    if (el.id === 'numbers-band') {
+      animate('.nb-item', { opacity:[0,1], translateY:[20,0], duration:600, ease:'outExpo', delay: stagger(80) });
+      // count-up
+      document.querySelectorAll('.nb-val').forEach(v => {
+        const target  = parseFloat(v.dataset.target);
+        const prefix  = v.dataset.prefix  || '';
+        const suffix  = v.dataset.suffix  || '';
+        const isFloat = String(target).includes('.');
+        const obj = { val: 0 };
+        animate(obj, {
+          val: target,
+          duration: 1800,
+          ease: 'outExpo',
+          delay: 200,
+          onUpdate: () => {
+            v.textContent = prefix + (isFloat ? obj.val.toFixed(1) : Math.round(obj.val)) + suffix;
+          }
+        });
+      });
+    }
+    if (el.id === 'plans') {
+      animate('#plan-eyebrow', { opacity:[0,1], translateY:[10,0], duration:500, ease:'outExpo' });
+      animate('#plan-h2',      { opacity:[0,1], translateY:[14,0], duration:600, ease:'outExpo', delay:80 });
+      animate('.plan', { opacity:[0,1], translateY:[32,0], duration:700, ease:'outExpo', delay: stagger(100) });
+    }
+    if (el.id === 'cta') {
+      animate('.cta-text h2', { opacity:[0,1], translateX:[-24,0], duration:600, ease:'outExpo' });
+      animate('.cta-text p',  { opacity:[0,1], translateX:[-24,0], duration:600, ease:'outExpo', delay:100 });
+      animate('.cta-actions', { opacity:[0,1], translateX:[24,0], duration:600, ease:'outExpo', delay:150 });
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.solution-strip, #services, #numbers-band, #plans, #cta')
+  .forEach(el => observer.observe(el));
+
+// ── HOVER micro-interactions on prod-cards ────────────────
+document.querySelectorAll('.prod-card').forEach(card => {
+  card.addEventListener('mouseenter', () => animate(card, { translateX: 4, duration:200, ease:'outQuad' }));
+  card.addEventListener('mouseleave', () => animate(card, { translateX: 0, duration:300, ease:'outExpo' }));
+});
+
+// ── HOVER lift on service cards ───────────────────────────
+document.querySelectorAll('.svc-card').forEach(card => {
+  card.addEventListener('mouseenter', () => animate(card, { translateY:-4, duration:200, ease:'outQuad' }));
+  card.addEventListener('mouseleave', () => animate(card, { translateY:0,  duration:300, ease:'outExpo' }));
+});
+
+// ── HOVER scale on plan CTAs ──────────────────────────────
+document.querySelectorAll('.plan-cta').forEach(btn => {
+  btn.addEventListener('mouseenter', () => animate(btn, { scale:1.03, duration:150, ease:'outQuad' }));
+  btn.addEventListener('mouseleave', () => animate(btn, { scale:1,    duration:200, ease:'outExpo' }));
+});
+</script>
